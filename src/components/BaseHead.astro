@@ -1,53 +1,54 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
 type Props = {
 	title: string;
-	subtitle: string;
 	description: string;
-}
+	image?: ImageMetadata;
+};
 
+const { title, description, image } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
-const { title, subtitle, description } = Astro.props;
-const pageTitle = `Bitcoin is Complex | ${Astro.url.pathname === "/" ? subtitle : title + " - " + subtitle}`
+const ogImage = image ? await getImage({ src: image, format: 'jpeg', width: 1200 }) : undefined;
+const ogImageURL = ogImage ? new URL(ogImage.src, Astro.site).href : undefined;
 ---
 
-<!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
-<link rel="manifest" href="/favicons/site.webmanifest">
-<link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#5bbad5">
-<link rel="shortcut icon" href="/favicons/favicon.ico">
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="msapplication-config" content="/favicons/browserconfig.xml">
-<meta name="theme-color" content="#ffffff">
 <meta name="generator" content={Astro.generator} />
-
-<!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
-
-<!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
-
-<!-- Primary Meta Tags -->
-<title>{pageTitle}</title>
-<meta name="title" content={pageTitle} />
+<title>{title}</title>
 <meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+<link rel="sitemap" href="/sitemap-index.xml" />
 
-<!-- Open Graph / Facebook -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+<link rel="manifest" href="/favicons/site.webmanifest" />
+<link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#f7931a" />
+<meta name="theme-color" content="#0b0b0d" />
+<meta name="color-scheme" content="dark" />
+
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:site_name" content="Bitcoin is Complex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
+{ogImageURL && <meta property="og:image" content={ogImageURL} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
+<ClientRouter />
 
-<!-- Umami -->
-<script async src="https://umami.bitcoin-is-complex.com/script.js" data-website-id="666342fd-3b46-4af3-a4ee-8db3d3e64b45"></script>
+<script
+	is:inline
+	defer
+	src="https://umami.bitcoin-is-complex.com/script.js"
+	data-website-id="666342fd-3b46-4af3-a4ee-8db3d3e64b45"
+	data-domains="bitcoin-is-complex.com"></script>

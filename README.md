@@ -30,3 +30,16 @@ I would like to acknowledge the inspiration and knowledge derived from the CS50 
 I'd like to extend my heartfelt thanks to derHelper ([x](https://twitter.com/derHelper), [YouTube](https://www.youtube.com/@derHelper)) for inspiring me and planting the seed of this project in my mind. The idea to create this website was born after watching one of his enlightening videos.
 
 Thank you for joining us on this exploration of the complexity of Bitcoin!
+
+## Development
+
+Requires Node.js 22.23.4 or newer (see `.node-version`).
+
+```sh
+npm install
+npm run dev     # local dev server
+npm run build   # static build into dist/
+npm run check   # type check
+```
+
+Built with Astro 7 and Tailwind CSS 4. The chapters live as Markdown in `src/content/infoPages/`; their order, teaser and hero image are set in the frontmatter (schema in `src/content.config.ts`).

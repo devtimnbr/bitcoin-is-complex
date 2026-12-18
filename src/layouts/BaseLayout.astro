@@ -1,42 +1,30 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { ViewTransitions } from 'astro:transitions';
+import type { ImageMetadata } from 'astro';
 import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
 
+type Props = {
+	title: string;
+	description: string;
+	path: string;
+	image?: ImageMetadata;
+};
 
-type PageProps = CollectionEntry<'infoPages'>["data"];
-type Props =  PageProps & { slug: string };
-
-const props = Astro.props;
+const { title, description, path, image } = Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={props.title} subtitle={props.subtitle} description={props.description} />
-        <ViewTransitions />
+		<BaseHead title={title} description={description} image={image} />
 	</head>
-
-	<body class="bg-black">        
-        <Navbar slug={props.slug} />
-		<Hero {...props} />
-        <div class="bg-btc ">
-            <main class="mx-auto max-w-[42rem] py-40 px-8">
-                <slot />
-            </main>           
-        </div> 
+	<body>
+		<a href="#main" class="sr-only z-[70] rounded-full bg-btc px-4 py-2 font-mono text-sm text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+		<div class="grain" aria-hidden="true"></div>
+		<Header current={path} />
+		<main id="main">
+			<slot />
+		</main>
 		<Footer />
 	</body>
-    
-    <style is:inline>
-        html {
-            word-break: break-word;
-            text-wrap: balance;
-        }
-        p {
-            text-align: justify;
-        }
-    </style>
 </html>

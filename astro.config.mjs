@@ -1,17 +1,15 @@
+// @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
-
-import robots from "astro-robots";
+import robots from 'astro-robots';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://bitcoin-is-complex.com',
-  integrations: [sitemap(), tailwind(), robots()],
-  output: 'static',
-  image: {
-    service: {
-      entrypoint: 'astro/assets/services/noop'
-    }
-  }
+	site: 'https://bitcoin-is-complex.com',
+	output: 'static',
+	integrations: [sitemap(), robots()],
+	vite: {
+		plugins: [tailwindcss()],
+	},
 });

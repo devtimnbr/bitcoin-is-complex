@@ -1,7 +1,5 @@
 {
 	"extends": "astro/tsconfigs/strict",
-	"compilerOptions": {
-		"strictNullChecks": true,
-		"types": ["bun-types"]
-	}
+	"include": [".astro/types.d.ts", "**/*"],
+	"exclude": ["dist"]
 }

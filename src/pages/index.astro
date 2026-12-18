@@ -1,40 +1,87 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from "../layouts/BaseLayout.astro"
-import downTheRabbitHoleImage from "../images/down-the-rabbit-hole.webp"
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getChapters, pad, readingTime } from '../lib/chapters';
+import rabbitHole from '../images/down-the-rabbit-hole.webp';
 
-const posts = await getCollection('infoPages');
-const pages =  posts.sort((a, b) => (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER)).map(el => ({ title: el.data.title, slug: "/" + el.slug}))
-
-type PagesDictionary = { [key: string]: string }
-
-const pageDescriptions: PagesDictionary = {
-	"/money-history": "Trace back through time to understand how Bitcoin fits into the rich tapestry of monetary evolution.",
-	"/economics": "Learn about the economic principles that shape Bitcoin's value, scarcity, and potential as a global currency.",
-	"/mathematics": "Discover the intricate mathematical algorithms that underpin Bitcoin's security and decentralized nature.",
-	"/informatics": "Dive into the technical aspects of blockchain technology and its role in ensuring transparency and immutability within the Bitcoin network.",
-	"/physics": "Explore how concepts from physics help us understand the energy consumption and environmental impact of Bitcoin mining.",
-	"/biology": "Uncover surprising parallels between biological systems and the decentralized nature of Bitcoin's network.",
-} 
+const chapters = await getChapters();
+const totalMinutes = chapters.reduce((sum, c) => sum + readingTime(c.body), 0);
+const first = chapters[0];
 ---
 
-<BaseLayout 
-	slug="/"
-	title='Bitcoin is Complex' 
-	subtitle='A first look down the rabbit hole' 
-	description="Embarking on a captivating exploration into the depths of Bitcoin's complexity, we venture into the intricate realm of science to decode the enigmatic essence of this groundbreaking digital currency. Spanning mathematics, physics, informatics, biology, economics, and the rich tapestry of monetary history, we delve into the diverse dimensions that converge to craft the intricate nature of Bitcoin. Prepare for enlightenment as we untangle the interplay of these disciplines, unveiling the foundational elements that transform Bitcoin into a paradigm-altering phenomenon."
-	heroImg={downTheRabbitHoleImage}
-	heroImgSrc="https://superrare.com/0xb932a70a57673d89f4acffbe830e8ed7f75fb9e0/down-the-bitcoin-rabbit-hole-42330">
-	<div class="text-lg ">
-		<h2 class="text-4xl">Choose Your Exploration Path</h2> 
-		<p class="mt-4">Take a deeper dive into the intricacies of Bitcoin by exploring dedicated subpages for each facet:</p>
-		<ul class="list-disc px-4 py-4 leading-normal text-wrap text-justify">
-			{ pages.map(page => (
-				<li class="py-2">									
-						<a class="underline hover:text-white" href={page.slug}>{page.title}</a>: {pageDescriptions[page.slug]}										
-				</li> 
-			))}
-		</ul>
-		<p>Each dedicated subpage offers unique perspectives on how these scientific disciplines contribute to our comprehension of Bitcoin. Brace yourself for a journey of intellectual expansion!</p>	
-	</div>
+<BaseLayout
+	path="/"
+	title="Bitcoin is Complex | A first look down the rabbit hole"
+	description="Bitcoin through six lenses: money history, economics, mathematics, informatics, physics and biology. A short, free introduction to why Bitcoin works the way it does."
+	image={rabbitHole}
+>
+	<section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
+		<div class="glow pointer-events-none absolute inset-x-0 top-0 h-[44rem]" aria-hidden="true"></div>
+		<div class="container-x relative grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+			<div>
+				<p class="eyebrow"><span class="text-btc">●</span> A first look down the rabbit hole</p>
+				<h1 class="display mt-6 text-[clamp(3rem,9vw,7rem)]">
+					Bitcoin is <span class="serif-accent">complex.</span>
+				</h1>
+				<p class="mt-8 max-w-xl text-lg leading-relaxed text-fg-2">
+					Bitcoin is often reduced to a price chart. Behind it is a system that draws on six disciplines at once. This site explores them one by one, so you can see how history, economics, mathematics, computer science, physics and biology come together in one idea.
+				</p>
+				<div class="mt-10 flex flex-wrap items-center gap-3">
+					<a href={`/${first.id}`} class="btn-primary">
+						Start with {first.data.title}
+						<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+					</a>
+					<a href="#chapters" class="btn-ghost">Choose a chapter</a>
+				</div>
+				<dl class="mt-14 flex gap-10 font-mono text-sm">
+					<div><dt class="text-muted">chapters</dt><dd class="mt-1 text-2xl text-fg">{pad(chapters.length)}</dd></div>
+					<div><dt class="text-muted">reading time</dt><dd class="mt-1 text-2xl text-fg">~{totalMinutes} min</dd></div>
+					<div><dt class="text-muted">supply cap</dt><dd class="mt-1 text-2xl text-fg">21M</dd></div>
+				</dl>
+			</div>
+			<figure class="mx-auto w-full max-w-md">
+				<div class="relative aspect-square">
+					<div class="absolute -inset-6 animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-btc/30 motion-reduce:animate-none" aria-hidden="true"></div>
+					<Image src={rabbitHole} alt="Surreal painting of an astronaut standing before a vast circular tunnel of Bitcoin symbols, gears and planets" widths={[400, 632]} sizes="(min-width: 1024px) 28rem, 90vw" loading="eager" class="relative h-full w-full rounded-full object-cover ring-1 ring-line-strong" />
+				</div>
+				<figcaption class="mt-10 text-center font-mono text-xs text-muted">
+					Artwork: <a class="link-underline" href="https://superrare.com/0xb932a70a57673d89f4acffbe830e8ed7f75fb9e0/down-the-bitcoin-rabbit-hole-42330">Down the Bitcoin Rabbit Hole</a>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section id="chapters" class="scroll-mt-20 border-t border-line py-20 sm:py-28">
+		<div class="container-x">
+			<div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+				<div>
+					<p class="eyebrow">Choose your path</p>
+					<h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Six lenses, <span class="serif-accent">one idea.</span></h2>
+				</div>
+				<p class="max-w-sm text-fg-2">Read them in order or jump to what interests you. Each chapter stands on its own.</p>
+			</div>
+
+			<ol class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+				{chapters.map((c) => (
+					<li class="bg-ink">
+						<a href={`/${c.id}`} class="group flex h-full flex-col p-6 transition-colors hover:bg-ink-2 sm:p-7">
+							<div class="aspect-[16/10] overflow-hidden rounded-xl border border-line bg-ink-2">
+								<Image src={c.data.heroImg} alt="" widths={[400, 632]} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw" class="h-full w-full object-cover opacity-80 transition duration-700 ease-out-quint group-hover:scale-[1.04] group-hover:opacity-100" />
+							</div>
+							<p class="mt-6 flex items-center justify-between font-mono text-xs text-muted">
+								<span><span class="text-btc">{pad(c.data.order)}</span> / {c.data.subtitle}</span>
+								<span>{readingTime(c.body)} min</span>
+							</p>
+							<h3 class="mt-3 text-2xl font-semibold tracking-tight transition-colors group-hover:text-btc">{c.data.title}</h3>
+							<p class="mt-3 flex-1 text-fg-2">{c.data.teaser}</p>
+							<span class="mt-6 inline-flex items-center gap-2 font-mono text-xs text-fg-2 transition-colors group-hover:text-btc">
+								Read chapter
+								<svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
 </BaseLayout>

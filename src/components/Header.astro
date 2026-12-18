@@ -1,0 +1,91 @@
+---
+import { getChapters, pad } from '../lib/chapters';
+
+type Props = { current: string };
+const { current } = Astro.props;
+const chapters = await getChapters();
+---
+
+<header class="fixed inset-x-0 top-0 z-50">
+	<div class="border-b border-line/0 bg-ink/75 backdrop-blur-xl transition-colors duration-300 data-[scrolled]:border-line" data-header>
+		<div class="container-x flex h-16 items-center justify-between gap-6">
+			<a href="/" class="group flex shrink-0 items-center gap-3" aria-label="Bitcoin is Complex, home">
+				<span class="grid h-8 w-8 place-items-center rounded-full bg-btc text-ink transition-transform duration-500 ease-out-quint group-hover:rotate-[14deg]" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.06 11.57c.59-.69.94-1.59.94-2.57 0-1.86-1.27-3.43-3-3.87V3h-2v2h-2V3H9v2H6v2h2v10H6v2h3v2h2v-2h2v2h2v-2c2.21 0 4-1.79 4-4 0-1.45-.78-2.73-1.94-3.43ZM10 7h4c1.1 0 2 .9 2 2s-.9 2-2 2h-4V7Zm5 10h-5v-4h5c1.1 0 2 .9 2 2s-.9 2-2 2Z"/></svg></span>
+				<span class="font-mono text-sm">bitcoin<span class="text-muted">-is-</span>complex</span>
+			</a>
+
+			<nav aria-label="Chapters" class="hidden lg:block">
+				<ul class="flex items-center gap-1 font-mono text-[0.8rem]">
+					{chapters.map((c) => {
+						const href = `/${c.id}`;
+						const active = current === href;
+						return (
+							<li>
+								<a href={href} aria-current={active ? 'page' : undefined} class="rounded-full px-3 py-2 text-fg-2 transition-colors hover:text-fg aria-[current]:text-btc">
+									<span class="text-muted">{pad(c.data.order)}</span> {c.data.title}
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			</nav>
+
+			<details class="group relative lg:hidden" data-menu>
+				<summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-3 py-2 font-mono text-[0.8rem] text-fg-2 transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
+					Chapters
+					<svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+				</summary>
+				<ul class="absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-ink-2 p-2 font-mono text-sm shadow-2xl">
+					<li>
+						<a href="/" aria-current={current === '/' ? 'page' : undefined} class="block rounded-xl px-3 py-2.5 text-fg-2 hover:bg-ink-3 hover:text-fg aria-[current]:text-btc">
+							<span class="text-muted">00</span> Start
+						</a>
+					</li>
+					{chapters.map((c) => {
+						const href = `/${c.id}`;
+						return (
+							<li>
+								<a href={href} aria-current={current === href ? 'page' : undefined} class="block rounded-xl px-3 py-2.5 text-fg-2 hover:bg-ink-3 hover:text-fg aria-[current]:text-btc">
+									<span class="text-muted">{pad(c.data.order)}</span> {c.data.title}
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			</details>
+		</div>
+	</div>
+</header>
+
+<script>
+	let controller: AbortController | undefined;
+
+	function initHeader() {
+		controller?.abort();
+		controller = new AbortController();
+		const { signal } = controller;
+
+		const bar = document.querySelector<HTMLElement>("[data-header]");
+		const onScroll = () => bar?.toggleAttribute("data-scrolled", window.scrollY > 8);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true, signal });
+
+		const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+		document.addEventListener(
+			"click",
+			(e) => {
+				if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+			},
+			{ signal },
+		);
+		document.addEventListener(
+			"keydown",
+			(e) => {
+				if (e.key === "Escape" && menu?.open) menu.open = false;
+			},
+			{ signal },
+		);
+	}
+
+	document.addEventListener("astro:page-load", initHeader);
+</script>

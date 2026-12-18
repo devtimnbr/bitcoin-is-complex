@@ -1,42 +1,44 @@
 ---
 title: 'Biology'
 subtitle: 'The Decentralized Nature'
-description: "Surprisingly, the decentralized structure of Bitcoin's network exhibits intriguing parallels with biological systems found in nature. Nature has long been a source of inspiration for innovative solutions, and in this section, we explore how the principles of decentralization and resilience observed in biological systems resonate with the essence of Bitcoin's architecture."
+description: "Bitcoin was designed by people, but it behaves surprisingly like a living system. There is no center, it recovers from damage, and it evolves over time. This chapter explores the parallels between Bitcoin's network and the resilience of nature."
+teaser: 'Uncover the parallels between living systems and Bitcoin: no center, built-in redundancy and slow, careful evolution.'
 order: 6
 heroImg: './images/biology.webp'
+heroImgAlt: 'Diagram comparing a centralized network, with all lines meeting in one hub, to a decentralized network of linked clusters'
 heroImgSrc: 'https://en.wikipedia.org/wiki/Decentralised_system'
 ---
 
 ## Decentralization in Biological Systems
 
-In nature, life thrives in decentralized and distributed networks. Ecosystems, for instance, consist of diverse and interconnected species, each playing a crucial role in maintaining the balance of the whole system. No single species dominates the entire ecosystem, ensuring resilience against disruptions and environmental changes.
+Life thrives in networks without a center. An ecosystem consists of many interconnected species, each with its own role, and no single species controls the whole. That is why ecosystems survive disruptions that would destroy any one of their parts.
 
-Similarly, Bitcoin's decentralized network is composed of numerous nodes distributed globally. Each node holds an identical copy of the blockchain, and there is no central point of control. This decentralized structure ensures that no single entity can exert absolute authority over the network, enhancing its robustness against attacks and censorship.
+Bitcoin works the same way. Thousands of nodes around the world each keep their own copy of the blockchain, and none of them is in charge. No single entity can switch the network off or dictate its rules.
 
 ## Resilience and Adaptability
 
-Biological systems display remarkable resilience and adaptability to changing environments. As conditions evolve, species evolve and adapt to survive. In ecosystems, when one species declines, others might fill the ecological niche, maintaining the equilibrium of the ecosystem.
+When conditions change, living systems adapt. When one species declines, others fill its niche, and the ecosystem stays in balance.
 
-Likewise, Bitcoin's network demonstrates adaptability. When faced with challenges, such as increased transaction volume or security threats, the network adjusts its parameters through consensus mechanisms like difficulty adjustments. This ability to adapt to changing circumstances enhances the network's stability and longevity.
+Bitcoin has a similar feedback loop. When miners join or leave, for example after an energy price shock or a regional mining ban, the difficulty adjustment recalibrates the network so that blocks keep arriving roughly every ten minutes. In 2021, when China banned mining and about half of the hash rate went offline, the network kept running and recovered within months.
 
 ## Self-Healing and Redundancy
 
-In biological systems, redundancy and self-healing mechanisms are prevalent. For example, organisms possess redundant organs, allowing them to continue functioning even if one organ is damaged. Additionally, organisms can self-heal and recover from injuries.
+Organisms rely on redundancy: two kidneys, two lungs, cells that can regenerate. Losing one part does not mean losing everything.
 
-In Bitcoin's network, nodes continuously propagate the blockchain's data, ensuring redundancy of information. If a node goes offline or experiences a failure, other nodes can seamlessly continue the validation and maintenance of the blockchain. The self-healing nature of the network allows it to recover from failures and continue operating without interruption.
+In Bitcoin, the redundancy is the blockchain itself, copied on every node. If a node goes offline, nothing is lost; when it comes back, it simply catches up from its peers. The network has no organ whose failure would be fatal.
 
-## Survival of the Fittest: Competition and Cooperation
+## Competition and Cooperation
 
-In the natural world, the principle of "survival of the fittest" drives competition among species. However, cooperation is also prevalent, as some species form symbiotic relationships for mutual benefit.
+Nature is shaped both by competition, the survival of the fittest, and by cooperation, as in the symbiosis between flowers and bees.
 
-Bitcoin's decentralized network combines elements of both competition and cooperation. Miners compete to solve the cryptographic puzzles and earn block rewards, which motivates them to contribute computational power. Simultaneously, they cooperate to maintain the integrity of the blockchain and reach consensus on the validity of transactions.
+Bitcoin combines both. Miners compete fiercely for every block reward. Yet all of them follow the same rules and build on the same chain, because cooperation is the only way their rewards keep their value.
 
 ## Evolution and Iterative Improvement
 
-Biological systems undergo evolution over time, with species adapting and evolving through successive generations. Mutations and selection lead to the improvement and optimization of species within their environments.
+Species evolve through small changes that are tested by their environment. Most mutations fail; the useful ones spread.
 
-Similarly, Bitcoin's protocol evolves through a process known as "soft forks" and "hard forks." These upgrades allow the network to improve security, efficiency, and scalability. As new challenges emerge, the iterative improvement of Bitcoin's technology ensures that it remains relevant and effective.
+Bitcoin evolves in a similar way: slowly and conservatively, through upgrades that the network must voluntarily adopt. Soft forks such as SegWit (2017) and Taproot (2021) added new capabilities while remaining compatible with older nodes. Proposals that do not win broad support simply do not spread.
 
 ## Conclusion
 
-The decentralized nature of Bitcoin's network bears striking resemblance to the robustness and adaptability found in biological systems. Nature's designs have stood the test of time through millions of years of evolution, and by drawing inspiration from these principles, Bitcoin has emerged as a revolutionary and resilient financial system.
+Nobody designed an ecosystem, yet ecosystems are among the most robust systems we know. Bitcoin borrows their recipe: no center, lots of redundancy, competition within shared rules, and slow evolution. That recipe has kept it running since 2009.

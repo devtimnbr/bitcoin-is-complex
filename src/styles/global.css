@@ -1,0 +1,119 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+	--color-ink: #0b0b0d;
+	--color-ink-2: #121216;
+	--color-ink-3: #18181e;
+	--color-fg: #ededf0;
+	--color-fg-2: #b4b5bd;
+	--color-muted: #7f818c;
+	--color-line: #24252c;
+	--color-line-strong: #363741;
+	--color-btc: #f7931a;
+	--color-btc-soft: #ffc27a;
+
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+		-webkit-font-smoothing: antialiased;
+	}
+	body {
+		@apply bg-ink font-sans text-fg;
+	}
+	::selection {
+		@apply bg-btc text-ink;
+	}
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-btc;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	p {
+		text-wrap: pretty;
+	}
+}
+
+@layer components {
+	.container-x {
+		@apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+	}
+	.eyebrow {
+		@apply font-mono text-xs tracking-wide text-muted uppercase;
+	}
+	.serif-accent {
+		@apply font-serif font-normal tracking-normal text-btc italic;
+	}
+	.display {
+		@apply font-semibold tracking-[-0.035em] leading-[0.95];
+	}
+	.btn-primary {
+		@apply inline-flex items-center gap-2 rounded-full bg-btc px-5 py-3 font-mono text-sm font-medium text-ink transition-colors hover:bg-btc-soft;
+	}
+	.btn-ghost {
+		@apply inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 font-mono text-sm text-fg-2 transition-colors hover:border-fg-2 hover:text-fg;
+	}
+	.grain {
+		@apply pointer-events-none fixed inset-0 z-[60] opacity-[0.035];
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+	.glow {
+		background: radial-gradient(60% 60% at 50% 40%, rgb(247 147 26 / 0.16), transparent 70%);
+	}
+}
+
+@utility link-underline {
+	@apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-btc;
+}
+
+/* Long-form article typography */
+.prose-btc {
+	--tw-prose-body: var(--color-fg-2);
+	--tw-prose-headings: var(--color-fg);
+	--tw-prose-lead: var(--color-fg-2);
+	--tw-prose-links: var(--color-fg);
+	--tw-prose-bold: var(--color-fg);
+	--tw-prose-counters: var(--color-muted);
+	--tw-prose-bullets: var(--color-btc);
+	--tw-prose-hr: var(--color-line);
+	--tw-prose-quotes: var(--color-fg);
+	--tw-prose-quote-borders: var(--color-btc);
+	--tw-prose-captions: var(--color-muted);
+	--tw-prose-code: var(--color-fg);
+	--tw-prose-th-borders: var(--color-line-strong);
+	--tw-prose-td-borders: var(--color-line);
+}
+.prose-btc h2 {
+	@apply mt-16 mb-5 scroll-mt-28 text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+.prose-btc h2:first-child {
+	@apply mt-0;
+}
+.prose-btc h2:last-of-type {
+	@apply border-t border-line pt-12;
+}
+.prose-btc a {
+	@apply link-underline font-normal no-underline;
+}
+.prose-btc img {
+	@apply rounded-xl border border-line bg-ink-2;
+}
+.prose-btc iframe {
+	@apply my-10 aspect-video h-auto w-full rounded-xl border border-line bg-ink-2;
+}

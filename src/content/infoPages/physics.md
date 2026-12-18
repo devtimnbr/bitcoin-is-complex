@@ -1,38 +1,38 @@
 ---
 title: 'Physics'
 subtitle: 'Bitcoin as a Black Hole'
-description: "As we explore the complexities of Bitcoin, a crucial aspect that demands attention is its energy consumption and environmental impact. In this section, we dive into the physics behind Bitcoin mining, uncovering how concepts from this field help us comprehend the seemingly extravagant energy requirements of the network and why the limitations of thermodynamics play a significant role in safeguarding the network's integrity."
+description: "Bitcoin mining uses a lot of energy. That is not a bug but the source of its security. This chapter looks at the physics behind mining: why the energy is spent, where it comes from, and how the laws of thermodynamics protect Bitcoin's history."
+teaser: 'Understand why Bitcoin needs energy, where that energy comes from, and how physics makes the network expensive to attack.'
 order: 5
 heroImg: './images/physics.webp'
+heroImgAlt: 'Illustration of a glowing black hole with a Bitcoin symbol at its center, surrounded by orbiting golden coins'
 heroImgSrc: 'https://blog.lopp.net/how-to-run-bitcoin-as-a-tor-hidden-service-on-ubuntu'
 ---
 
 ## The Energy-Intensive Mining Process
 
-Bitcoin's security and decentralized nature are upheld through a process called mining, where miners compete to solve mathematical puzzles. This process requires substantial computational power, which translates into energy consumption. The computational race to find the solution first and add a new block to the blockchain incentivizes miners with rewards in the form of newly minted bitcoins.
+Mining is a race: miners compute trillions of hashes per second, hoping to be the first to find a valid block and collect the reward. Each of those computations takes electricity. The more miners compete, the higher the difficulty and the more energy the network uses as a whole.
 
 ## The Black Hole Analogy
 
-The energy-intensive nature of Bitcoin mining has led to concerns about its ecological impact. However, it is essential to consider the broader picture. Bitcoin's energy consumption has a unique feature: it acts as a "black hole" for energy. This means that the energy spent on mining does not disappear or go to waste; rather, it is converted into securing and maintaining the decentralized network, making it highly resistant to attacks and tampering.
+This energy use is often criticized as waste. But it has a purpose. Like a black hole drawing in everything around it, Bitcoin absorbs energy and turns it into something else: security. The energy spent on each block is what makes that block expensive to replace. It is not lost; it is embedded in the history of the chain.
 
-## Renewable Energy and Wasted Energy
+## Renewable and Stranded Energy
 
-Critics argue that Bitcoin's energy consumption is detrimental to the environment. However, this perspective overlooks two essential aspects. First, Bitcoin mining's growing popularity has spurred the development and adoption of renewable energy sources. Miners are increasingly seeking energy from renewable sources like hydro, solar, and wind, promoting a more sustainable energy landscape.
+Critics argue that mining harms the environment. Two points are often missing from that debate. First, miners are price-sensitive and mobile. They seek out the cheapest power available, which is often renewable: hydro, solar and wind in places where it cannot be used otherwise.
 
-Secondly, Bitcoin mining has the potential to utilize wasted energy, which would otherwise be discarded or unused. For instance, some mining operations are strategically located near sources of excess energy from industrial processes, capturing energy that would otherwise go to waste. By tapping into this otherwise unused energy, Bitcoin mining can be viewed as a catalyst for improving energy efficiency.
+Second, mining can use energy that would otherwise go to waste. Some miners run on gas that oil fields would flare into the atmosphere, others on surplus power that grids cannot absorb at peak production. Because a mine can be switched off within seconds, it can also act as a flexible buyer that stabilizes grids with a high share of renewables.
 
-## Thermodynamic Limitations and Network Security
+## Thermodynamics and the Cost of Attack
 
-The limitations of thermodynamics come into play as a crucial factor in ensuring the security of the Bitcoin network. The energy expended during the mining process is directly related to the computational work required to solve the cryptographic puzzles. Any attempt to compromise the network's integrity by altering past transactions or forging new blocks would require an astronomical amount of energy, far exceeding what the entire Bitcoin network is capable of producing.
+Energy cannot be faked. To rewrite Bitcoin's history, an attacker would have to redo the proof-of-work of every block they want to change and then outpace the honest network. That requires more computing power than all other miners combined, and with it, a matching amount of hardware and electricity.
 
-## The Cost of Attack
-
-To launch a successful attack on the Bitcoin network, a malicious actor would need to amass computational power greater than the combined computational power of all honest participants in the network. This requirement creates a prohibitively expensive cost for potential attackers. As a result, the thermodynamic limitations effectively deter malicious actors from attempting to undermine the network's integrity.
+The laws of thermodynamics mean there is no shortcut around this cost. The bigger the network, the more expensive an attack becomes, and the more an honest miner earns by simply following the rules instead.
 
 ## A Trustless and Secure Network
 
-By leveraging thermodynamic limitations and the computational energy expended during mining, Bitcoin achieves a trustless and secure consensus mechanism. Participants can be confident that the blockchain's history is valid and reliable, as altering the past would demand an implausible amount of energy. This trustless nature, free from central control, is one of the key pillars that sets Bitcoin apart from traditional financial systems.
+The result is a system in which you do not have to trust anyone. You can verify for yourself that the chain you see carries the most accumulated work, and you know that changing it would require an enormous, physically real amount of energy. No central authority guarantees Bitcoin's history; physics does.
 
 ## Conclusion
 
-The physics behind Bitcoin's energy consumption unravels an intriguing paradox. While it undoubtedly requires considerable energy, it also acts as a black hole, securing and strengthening the network's resilience. By embracing renewable energy sources and repurposing wasted energy, the Bitcoin mining community is taking steps towards sustainability. At the same time, the limitations of thermodynamics serve as a powerful defense, making attacks on the network cost-prohibitive and ensuring a trustless and secure decentralized system.
+Bitcoin's energy consumption is the price of its security, not a side effect. The real question is not whether it uses energy, but whether that security is worth it, and where the energy comes from. Miners' growing use of renewable and stranded power suggests the two goals can go together.

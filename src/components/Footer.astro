@@ -1,7 +1,35 @@
 ---
-
+import { getChapters, pad } from '../lib/chapters';
+const chapters = await getChapters();
+const year = new Date().getFullYear();
 ---
 
-<footer class="flex justify-center class py-4 bg-btc text-xs font-light">
-	Created by&nbsp;<a href="https://timneubauer.dev" class="underline hover:font-bold">Tim Neubauer</a>	
+<footer class="border-t border-line">
+	<div class="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr]">
+		<div>
+			<p class="text-3xl font-semibold tracking-tight sm:text-4xl">
+				Still curious? <span class="serif-accent">Keep digging.</span>
+			</p>
+			<p class="mt-4 max-w-md text-fg-2">
+				Bitcoin is Complex started as a CS50 project and is open source. Found a mistake or want to add something? Contributions are welcome.
+			</p>
+			<a href="https://github.com/devtimnbr/bitcoin-is-complex" class="btn-ghost mt-6">View on GitHub</a>
+		</div>
+		<nav aria-label="Chapters (footer)">
+			<p class="eyebrow">Chapters</p>
+			<ul class="mt-4 grid gap-2 font-mono text-sm">
+				{chapters.map((c) => (
+					<li>
+						<a href={`/${c.id}`} class="text-fg-2 transition-colors hover:text-btc">
+							<span class="text-muted">{pad(c.data.order)}</span> {c.data.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	</div>
+	<div class="container-x flex flex-col gap-2 border-t border-line py-6 font-mono text-xs text-muted sm:flex-row sm:justify-between">
+		<p>© {year} · Created by <a href="https://timneubauer.dev" class="link-underline text-fg-2">Tim Neubauer</a></p>
+		<p>Inspired by <a href="https://www.youtube.com/@derHelper" class="link-underline text-fg-2">derHelper</a></p>
+	</div>
 </footer>

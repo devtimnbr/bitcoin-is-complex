@@ -1,52 +1,48 @@
 ---
 title: 'Informatics'
 subtitle: 'The Technical Foundation'
-description: "At the heart of Bitcoin's revolutionary architecture lies blockchain technology, a powerful tool rooted in informatics that enables the decentralized and transparent operation of the Bitcoin network. In this section, we delve into the technical aspects of blockchain, exploring how it ensures transparency, immutability, and security within the Bitcoin ecosystem."
+description: "Under the hood, Bitcoin is a distributed system: thousands of computers that don't know or trust each other, yet agree on one shared history. This chapter looks at how the blockchain, nodes and consensus make that possible, and how Bitcoin scales in layers."
+teaser: 'Learn how blockchain, nodes and consensus let strangers agree on one shared history, and how Bitcoin scales in layers.'
 order: 4
 heroImg: './images/informatics.webp'
+heroImgAlt: 'The raw hexadecimal data of the Bitcoin genesis block, including the headline "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"'
 heroImgSrc: 'https://commons.wikimedia.org/wiki/File:Bitcoin-Genesis-block.svg'
 ---
 
 ## Understanding Blockchain Technology
 
-Blockchain is a distributed ledger technology that maintains a continuously growing list of records called "blocks." Each block contains a batch of transactions and a reference to the previous block, creating a chain of blocks that forms the blockchain. This structure ensures that every transaction in the network is linked to previous transactions, establishing an unbroken historical record.
+A blockchain is a ledger that only ever grows. Transactions are grouped into blocks, and every block references the one before it, back to the very first block, the genesis block of January 2009. The result is an unbroken, ordered history of every transaction ever made.
 
 ## Decentralization and the Role of Nodes
 
-In a traditional centralized system, a central authority would maintain and validate transactions. In contrast, the Bitcoin network operates in a decentralized manner, with nodes distributed worldwide. Each node contains a full copy of the blockchain and independently verifies and validates transactions, ensuring consensus and preventing a single point of failure.
+In a traditional system, a central authority keeps the ledger and decides which transactions are valid. Bitcoin has no such authority. Instead, anyone can run a node: a computer that stores a full copy of the blockchain and checks every transaction and block against the rules on its own. There is no single point of failure, and no one has to trust anyone else's copy.
 
 ## Transaction Verification and Consensus
 
-When a user initiates a transaction, it is broadcast to the network. Nodes collect and verify these transactions before bundling them into a new block. The consensus mechanism, proof-of-work, ensures that only one valid block is added to the blockchain. This process prevents double-spending and ensures that the majority of the network agrees on the validity of the blockchain's state.
+When you send a transaction, it is broadcast to the network. Nodes check it (is the signature valid, are the coins unspent?) and pass it on. Miners collect valid transactions into a candidate block and compete through proof-of-work to add it to the chain. Nodes accept the valid chain with the most accumulated work, and that rule is what prevents the same coins from being spent twice.
 
 ## Transparency and Immutability
 
-Once a block is added to the blockchain, its contents are visible to all participants in the network. This transparency ensures accountability and trust, as anyone can audit and verify the transactions. Furthermore, the immutability of the blockchain, achieved through cryptographic hashing, makes it extremely challenging to alter historical records without altering subsequent blocks, preserving the integrity of the ledger.
+Every block is public. Anyone can audit the entire history and verify the total supply for themselves. And because each block is cryptographically linked to the previous one, history cannot be quietly edited.
 
-## Bitcoin's Blockchain vs. Traditional Databases
+This is the key difference from a traditional database, where an administrator can change or delete records at will. In Bitcoin there is no administrator. Changing the past would mean outcompeting the rest of the network.
 
-Bitcoin's blockchain differs significantly from traditional databases, where a central authority typically manages data. In a database, records can be modified or deleted by authorized users, making it less secure and prone to potential tampering. In contrast, Bitcoin's blockchain is immutable and resistant to unauthorized changes.
+## Programmability
 
-## Smart Contracts and Programmability
-
-Beyond transactions, blockchain technology enables the execution of "smart contracts" - self-executing contracts with predefined rules and conditions. Smart contracts automate processes and remove the need for intermediaries, enhancing efficiency and reducing costs.
+Bitcoin transactions are small programs written in a language called Script. It is deliberately limited, which keeps it predictable and secure, but it still allows conditions such as multi-signature wallets, time locks and payment channels. These rules execute without intermediaries, and they are the building blocks for everything built on top of Bitcoin.
 
 ## Scalability and Technical Challenges
 
-While blockchain technology offers numerous advantages, it also faces challenges related to scalability, speed, and storage. As the number of transactions grows, ensuring fast and efficient processing becomes paramount. Various scalability solutions, such as the Lightning Network, aim to address these challenges and enable faster and more cost-effective transactions.
+Every node checks every transaction, and a new block arrives only every ten minutes or so. That makes the base layer secure but slow, with limited capacity. Rather than giving up decentralization for speed, Bitcoin scales in layers. The Lightning Network, built on top of the blockchain, lets users make fast, cheap payments off-chain and only settle the final result on-chain.
 
 ## Bitcoin's Layered Architecture
 
-Just as the OSI (Open Systems Interconnection) Model provides a structured approach for comprehending complex networking systems, Bitcoin's layered architecture offers a similar structured framework for understanding its multifaceted nature. In the OSI Model, we traverse seven layers, mirroring the layered approach seen in Bitcoin's blockchain technology, where Layer 1 represents the blockchain itself and Layer 2 corresponds to the Lightning Network, exemplifying a systematic strategy to address intricate challenges.
+The OSI model describes computer networks as seven layers, from physical cables at the bottom to the applications people use at the top. Each layer relies on the one below and adds what it lacks. The internet works this way, and Bitcoin follows the same idea.
 
-![OSI Model](./images/osi-layer.png)
+![The seven layers of the OSI model, from Physical to Application](./images/osi-layer.png)
 
-Much like the OSI Model categorizes networking elements from the physical layer, dealing with cables and hardware, to the application layer, representing user-facing software, Bitcoin's layers draw a similar parallel. Layer 1, the foundational blockchain, is akin to the physical layer, while Layer 2, the Lightning Network, addresses scalability and usability, much like the higher OSI layers.
-
-To provide a broader context, consider the internet as an embodiment of the OSI Model. The internet's layered architecture spans from the physical layer (Layer 1) to the application layer (Layer 7), much like the OSI Model itself. This layered structure, like the OSI Model, offers a structured approach to understanding and optimizing complex systems.
-
-In this interplay of these frameworks - the OSI Model, Bitcoin's layered approach, and the internet's structured architecture - we witness how organized methodologies empower us to navigate and enhance intricate systems. These models have fostered transformative advancements, from the development of global communication networks to the evolution of cryptocurrency, highlighting the enduring influence of structured exploration in the pursuit of innovation.
+Layer 1, the blockchain, is the foundation: slow, conservative and extremely secure, comparable to the physical layer. Layer 2, the Lightning Network, adds speed and usability on top, like the higher OSI layers. Separating concerns this way lets each layer stay good at one thing, an approach that made the internet scale and may do the same for Bitcoin.
 
 ## Conclusion
 
-The technical foundations of blockchain technology have revolutionized the way we conceptualize and implement decentralized systems. In the case of Bitcoin, the marriage of informatics, cryptography, and consensus mechanisms has given rise to a groundbreaking financial ecosystem that challenges traditional norms and sets the stage for future innovations. This remarkable impact extends beyond the realm of Bitcoin, finding applications and connections in diverse fields of science, marking an exciting era of interdisciplinary exploration and technological advancement.
+Bitcoin combines well-known pieces of computer science (cryptography, peer-to-peer networking, distributed consensus) into something new: a shared ledger nobody owns and nobody can rewrite. Its layered design keeps the foundation simple and secure while leaving room to build on top.
