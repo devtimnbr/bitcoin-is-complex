@@ -1,19 +1,23 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
+import { OG_HEIGHT, OG_WIDTH } from '../lib/og-meta';
 import '../styles/global.css';
 
-type Props = {
+export type SeoProps = {
 	title: string;
 	description: string;
-	image?: ImageMetadata;
+	/** Slug of the generated share image in /og/<slug>.jpg */
+	ogSlug: string;
+	/** Alt text for the share image. */
+	ogAlt: string;
+	type?: 'website' | 'article';
+	/** JSON-LD objects for this page. */
+	schema?: Record<string, unknown>[];
 };
 
-const { title, description, image } = Astro.props;
+const { title, description, ogSlug, ogAlt, type = 'website', schema = [] } = Astro.props as SeoProps;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ? await getImage({ src: image, format: 'jpeg', width: 1200 }) : undefined;
-const ogImageURL = ogImage ? new URL(ogImage.src, Astro.site).href : undefined;
+const ogImageURL = new URL(`/og/${ogSlug}.jpg`, Astro.site).href;
 ---
 
 <meta charset="utf-8" />
@@ -21,6 +25,7 @@ const ogImageURL = ogImage ? new URL(ogImage.src, Astro.site).href : undefined;
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="author" content="Tim Neubauer" />
 <link rel="canonical" href={canonicalURL} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -32,17 +37,30 @@ const ogImageURL = ogImage ? new URL(ogImage.src, Astro.site).href : undefined;
 <meta name="theme-color" content="#0b0b0d" />
 <meta name="color-scheme" content="dark" />
 
-<meta property="og:type" content="website" />
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
 <meta property="og:site_name" content="Bitcoin is Complex" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{ogImageURL && <meta property="og:image" content={ogImageURL} />}
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:image:secure_url" content={ogImageURL} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content={String(OG_WIDTH)} />
+<meta property="og:image:height" content={String(OG_HEIGHT)} />
+<meta property="og:image:alt" content={ogAlt} />
+{type === 'article' && <meta property="article:author" content="https://timneubauer.dev" />}
+{type === 'article' && <meta property="article:section" content="Bitcoin" />}
+
+<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+<meta name="twitter:image" content={ogImageURL} />
+<meta name="twitter:image:alt" content={ogAlt} />
+
+{schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
 <ClientRouter />
 

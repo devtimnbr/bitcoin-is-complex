@@ -2,18 +2,46 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getChapters, pad, readingTime } from '../lib/chapters';
+import { AUTHOR, SITE_NAME } from '../lib/og-meta';
 import rabbitHole from '../images/down-the-rabbit-hole.webp';
 
 const chapters = await getChapters();
 const totalMinutes = chapters.reduce((sum, c) => sum + readingTime(c.body), 0);
 const first = chapters[0];
+const site = Astro.site!.href;
+const description =
+	'Bitcoin through six lenses: money history, economics, mathematics, informatics, physics and biology. A short, free introduction to why Bitcoin works the way it does.';
+const schema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: SITE_NAME,
+		url: site,
+		description,
+		inLanguage: 'en',
+		author: AUTHOR,
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		name: 'Chapters',
+		itemListElement: chapters.map((c, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: `${c.data.title}: ${c.data.subtitle}`,
+			url: new URL(`/${c.id}/`, site).href,
+		})),
+	},
+];
 ---
 
 <BaseLayout
 	path="/"
 	title="Bitcoin is Complex | A first look down the rabbit hole"
-	description="Bitcoin through six lenses: money history, economics, mathematics, informatics, physics and biology. A short, free introduction to why Bitcoin works the way it does."
-	image={rabbitHole}
+	description={description}
+	ogSlug="home"
+	ogAlt="Bitcoin is complex. A first look down the rabbit hole, in six chapters."
+	schema={schema}
 >
 	<section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
 		<div class="glow pointer-events-none absolute inset-x-0 top-0 h-[44rem]" aria-hidden="true"></div>

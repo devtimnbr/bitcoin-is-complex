@@ -1,22 +1,15 @@
 ---
-import type { ImageMetadata } from 'astro';
-import BaseHead from '../components/BaseHead.astro';
+import BaseHead, { type SeoProps } from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-type Props = {
-	title: string;
-	description: string;
-	path: string;
-	image?: ImageMetadata;
-};
-
-const { title, description, path, image } = Astro.props;
+type Props = SeoProps & { path: string };
+const { path, ...seo } = Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={image} />
+		<BaseHead {...seo} />
 	</head>
 	<body>
 		<a href="#main" class="sr-only z-[70] rounded-full bg-btc px-4 py-2 font-mono text-sm text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
