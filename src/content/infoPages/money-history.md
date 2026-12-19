@@ -25,6 +25,9 @@ What these early monies had in common was that they were hard to produce. Shells
 
 The Rai stones of Yap, in present-day Micronesia, are one of the most striking early forms of money. They were large, doughnut-shaped limestone discs with a hole in the center, some of them taller than a person. The limestone did not come from Yap itself; it was quarried on Palau, several hundred kilometers away, and brought back by canoe across open sea. Nobody moved them when they changed hands. The stone stayed where it was, and the community simply remembered who owned it now.
 
+![Several large Rai stones, round limestone discs with a hole in the center, leaning against the stone platform of a thatched community house on Yap](./images/rai-stones-yap.jpg)
+*Rai stones in front of a community house on Yap. Photo: James P. McVey, NOAA (public domain), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Community_house_of_Yorlap_(Yap_Islands)_with_stone_money_made_in_Palau_NOAA.jpg)*
+
 A well-known story shows how far this went. One stone sank to the bottom of the sea during transport. Since everyone agreed that it existed and who owned it, it went on being used as money, even though nobody would ever see it again.
 
 Rai stones were used for significant transactions such as dowries, land deals and important agreements. Their value depended on size, craftsmanship and how hard it had been to quarry and ship them. When a foreign trader brought in large numbers of new stones with modern ships and tools in the late 19th century, those cheaper stones were worth less than the old ones. Money that becomes easier to make loses value. A shared record of ownership, kept by everyone rather than one authority, is an idea that comes back with Bitcoin.
@@ -32,6 +35,9 @@ Rai stones were used for significant transactions such as dowries, land deals an
 ## The Emergence of Metal Coins
 
 Around the 7th century BCE, the kingdom of Lydia in what is now Turkey minted the first known coins, made of electrum, a natural alloy of gold and silver. Coins were durable, divisible and recognizable, which made trade over longer distances much easier.
+
+![Four early Lydian electrum coins in a museum display, two of them stamped with a roaring lion's head](./images/lydian-electrum-coins.jpg)
+*Lydian electrum coins with the royal lion's head, among the oldest coins in the world. Photo: brewbooks, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lydian_electrum_Lion_coins_-_Flickr_-_brewbooks.jpg)*
 
 The real innovation was the stamp. It guaranteed weight and purity, so traders no longer had to weigh and test metal for every deal. But that guarantee also gave the issuer a way to cheat. Over several centuries, Roman emperors reduced the silver in the denarius from almost pure silver to a few percent, to pay their soldiers and finance the state. Prices rose and trust in the currency fell.
 

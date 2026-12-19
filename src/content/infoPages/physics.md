@@ -15,6 +15,9 @@ Mining is a race: miners compute trillions of hashes per second, hoping to be th
 
 Today this work is done by specialized machines that can do nothing except calculate SHA-256, around the clock. Miners keep adding machines as long as the reward is worth more than the electricity. The network's energy use is therefore not a design flaw but a direct consequence of the value it protects: the more Bitcoin is worth, the more energy goes into securing it.
 
+![A long, dark hall with walls of stacked mining machines, each lit by small green status lights](./images/bitcoin-mining-farm.jpg)
+*A Bitcoin mining farm: thousands of specialized machines doing nothing but hashing. Photo: Marko Ahtisaari, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitcoin_mining_farm.jpg)*
+
 ## The Black Hole Analogy
 
 This energy use is often criticized as waste. But it has a purpose. Like a black hole drawing in everything around it, Bitcoin absorbs energy and turns it into something else: security. The energy spent on each block is what makes that block expensive to replace. It is not lost; it is embedded in the history of the chain.
@@ -26,6 +29,9 @@ The analogy goes further. A black hole grows with everything it absorbs, and the
 Critics argue that mining harms the environment. Two points are often missing from that debate. First, miners are price-sensitive and mobile. They seek out the cheapest power available, which is often renewable: hydro, solar and wind in places where it cannot be used otherwise. A mine needs nothing but electricity and an internet connection, so it can be built next to a remote dam or wind farm that has no other buyer. That demand can make new renewable projects profitable before other customers arrive.
 
 Second, mining can use energy that would otherwise go to waste. Some miners run on gas that oil fields would flare into the atmosphere, others on surplus power that grids cannot absorb at peak production. Burning that gas for electricity instead of venting it also cuts emissions, because unburned methane is a far stronger greenhouse gas than CO₂. Because a mine can be switched off within seconds, it can also act as a flexible buyer that stabilizes grids with a high share of renewables.
+
+![A large flame of burning natural gas rising from an oil field into a dark evening sky](./images/gas-flare-bakken.jpg)
+*Natural gas being flared in the Bakken oil region. Energy like this can power mining instead. Photo: Joshua Doubek, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bakken_Flaring_Gas_at_night.JPG)*
 
 ## Thermodynamics and the Cost of Attack
 

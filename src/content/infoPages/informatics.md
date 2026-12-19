@@ -15,6 +15,9 @@ A blockchain is a ledger that only ever grows. Transactions are grouped into blo
 
 The reference to the previous block is not a simple page number but the cryptographic hash of that block's entire content. Each new block therefore confirms everything that came before it. Change anything in the past and every later reference stops matching.
 
+![Diagram of three linked blocks. Each block holds the hash of the previous block, a timestamp, a nonce and a Tx_Root, which combines the hashes of all transactions in a tree](./images/bitcoin-block-data.png)
+*Each block stores the hash of its predecessor (Prev_Hash) and a single hash over all its transactions (Tx_Root). Graphic: Matthäus Wander, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitcoin_Block_Data.png)*
+
 ## Decentralization and the Role of Nodes
 
 In a traditional system, a central authority keeps the ledger and decides which transactions are valid. A bank, for example, holds the only authoritative record of its customers' balances, and everyone has to trust that it is correct.

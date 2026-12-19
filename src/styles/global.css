@@ -114,6 +114,12 @@
 .prose-btc img {
 	@apply rounded-xl border border-line bg-ink-2;
 }
+.prose-btc p:has(> img) > img {
+	@apply mb-3 max-h-[36rem] w-full object-cover;
+}
+.prose-btc p:has(> img) > em {
+	@apply block font-mono text-xs not-italic text-muted;
+}
 .prose-btc iframe {
 	@apply my-10 aspect-video h-auto w-full rounded-xl border border-line bg-ink-2;
 }

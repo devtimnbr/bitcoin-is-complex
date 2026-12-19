@@ -15,6 +15,9 @@ Life thrives in networks without a center. An ecosystem consists of many interco
 
 The same principle works on a smaller scale. An ant colony has a queen, but she gives no orders. Each ant follows a few simple rules and reacts to its neighbors, and yet the colony finds food, builds nests and defends itself. A flock of birds turns in an instant without a leader. Order emerges from many participants following the same rules, not from a command center.
 
+![Thousands of starlings flying as one dense, cloud-shaped flock above houses at dusk](./images/starling-murmuration.jpg)
+*A starling murmuration: thousands of birds move as one, without a leader. Photo: Walter Baxter, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_starling_murmuration_at_Eyemouth_-_geograph.org.uk_-_6378649.jpg)*
+
 Bitcoin works the same way. Thousands of nodes around the world each keep their own copy of the blockchain, and none of them is in charge. No single entity can switch the network off or dictate its rules. To stop Bitcoin, one would have to shut down every node in every country at once.
 
 ## Resilience and Adaptability

@@ -39,6 +39,9 @@ Because fiat money rests entirely on trust, it can collapse when that trust is g
 
 Germany in 1923 is the classic example, when a loaf of bread cost billions of marks. Zimbabwe and Venezuela are recent ones. In Zimbabwe, prices doubled roughly every day at the peak in 2008, and the central bank printed a 100-trillion-dollar note. In Venezuela, inflation exceeded 100,000 percent in 2018. In each case hyperinflation made the currency worthless for everyday use and wiped out the savings of millions.
 
+![A Zimbabwean banknote reading One Hundred Trillion Dollars, with fourteen zeros printed in each corner](./images/zimbabwe-100-trillion.jpg)
+*The 100-trillion-dollar note issued by the Reserve Bank of Zimbabwe at the height of hyperinflation. Image: Reserve Bank of Zimbabwe (public domain), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zimbabwe_$100_trillion_2009_Obverse.jpg)*
+
 ## Interference with Market Signals
 
 Interest rates are the price of money and should tell investors how scarce capital is. When central banks set them artificially, that signal is distorted. Rates that are too low suggest that more savings are available than actually exist.
