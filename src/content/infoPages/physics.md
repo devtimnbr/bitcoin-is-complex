@@ -15,8 +15,8 @@ Mining is a race: miners compute trillions of hashes per second, hoping to be th
 
 Today this work is done by specialized machines that can do nothing except calculate SHA-256, around the clock. Miners keep adding machines as long as the reward is worth more than the electricity. The network's energy use is therefore not a design flaw but a direct consequence of the value it protects: the more Bitcoin is worth, the more energy goes into securing it.
 
-![A long, dark hall with walls of stacked mining machines, each lit by small green status lights](./images/bitcoin-mining-farm.jpg)
-*A Bitcoin mining farm: thousands of specialized machines doing nothing but hashing. Photo: Marko Ahtisaari, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitcoin_mining_farm.jpg)*
+![An Antminer S9 Bitcoin miner on a metal shelf, with its large fan at the front, glowing green status lights and a separate Bitmain power supply next to it](./images/antminer-s9.jpg)
+*An Antminer S9, a machine built for one task only: calculating SHA-256 hashes. Photo: Steve Rainwater, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Antminer_ASIC_Miner.jpeg)*
 
 ## The Black Hole Analogy
 
