@@ -71,6 +71,7 @@ const schema = [
 				<div class="relative aspect-square">
 					<div class="absolute -inset-6 animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-btc/30 motion-reduce:animate-none" aria-hidden="true"></div>
 					<Image src={rabbitHole} alt="Surreal painting of an astronaut standing before a vast circular tunnel of Bitcoin symbols, gears and planets" widths={[400, 632]} sizes="(min-width: 1024px) 28rem, 90vw" loading="eager" class="relative h-full w-full rounded-full object-cover ring-1 ring-line-strong" />
+					<video id="hero-video" data-src="/video/down-the-rabbit-hole.mp4" class="absolute inset-0 h-full w-full rounded-full object-cover opacity-0 ring-1 ring-line-strong transition-opacity duration-1000" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
 				</div>
 				<figcaption class="mt-10 text-center font-mono text-xs text-muted">
 					Artwork: <a class="link-underline" href="https://superrare.com/0xb932a70a57673d89f4acffbe830e8ed7f75fb9e0/down-the-bitcoin-rabbit-hole-42330">Down the Bitcoin Rabbit Hole</a>
@@ -112,4 +113,21 @@ const schema = [
 			</ol>
 		</div>
 	</section>
+
+	<script>
+		// Load the hero video only after the page has finished loading, and skip it
+		// for visitors who prefer reduced motion or have data saving enabled.
+		const video = document.querySelector<HTMLVideoElement>('#hero-video');
+		const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+		const allowed = !matchMedia('(prefers-reduced-motion: reduce)').matches && !conn?.saveData;
+		if (video && allowed) {
+			const start = () => {
+				video.src = video.dataset.src!;
+				video.addEventListener('playing', () => video.classList.remove('opacity-0'), { once: true });
+				video.play().catch(() => {});
+			};
+			if (document.readyState === 'complete') start();
+			else window.addEventListener('load', start, { once: true });
+		}
+	</script>
 </BaseLayout>
