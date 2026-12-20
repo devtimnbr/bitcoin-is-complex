@@ -124,7 +124,11 @@ const schema = [
 			const start = () => {
 				video.src = video.dataset.src!;
 				video.addEventListener('playing', () => video.classList.remove('opacity-0'), { once: true });
-				video.play().catch(() => {});
+				// Only decode frames while the hero is on screen and the tab is visible.
+				const sync = (visible: boolean) => (visible && !document.hidden ? video.play().catch(() => {}) : video.pause());
+				let inView = true;
+				new IntersectionObserver(([e]) => sync((inView = e.isIntersecting))).observe(video);
+				document.addEventListener('visibilitychange', () => sync(inView));
 			};
 			if (document.readyState === 'complete') start();
 			else window.addEventListener('load', start, { once: true });
