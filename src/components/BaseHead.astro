@@ -63,10 +63,3 @@ const ogImageURL = new URL(`/og/${ogSlug}.jpg`, Astro.site).href;
 {schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
 <ClientRouter />
-
-<script
-	is:inline
-	defer
-	src="https://umami.bitcoin-is-complex.com/script.js"
-	data-website-id="666342fd-3b46-4af3-a4ee-8db3d3e64b45"
-	data-domains="bitcoin-is-complex.com"></script>
