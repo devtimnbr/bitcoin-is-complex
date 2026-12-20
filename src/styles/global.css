@@ -123,3 +123,31 @@
 .prose-btc iframe {
 	@apply my-10 aspect-video h-auto w-full rounded-xl border border-line bg-ink-2;
 }
+
+/* Hero coin: the artwork flips around to reveal the video on its back. */
+.coin {
+	perspective: 1400px;
+	-webkit-tap-highlight-color: transparent;
+}
+.coin-inner {
+	@apply relative block h-full w-full;
+	transform-style: preserve-3d;
+	transition: transform 1.1s cubic-bezier(0.3, 0.8, 0.25, 1);
+}
+.coin.is-flipped .coin-inner {
+	transform: rotateY(180deg);
+}
+.coin-face {
+	@apply absolute inset-0 block overflow-hidden rounded-full ring-1 ring-line-strong;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+.coin-back {
+	@apply bg-ink-2;
+	transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.coin-inner {
+		transition: none;
+	}
+}

@@ -70,10 +70,19 @@ const schema = [
 			<figure class="mx-auto w-full max-w-md">
 				<div class="relative aspect-square">
 					<div class="absolute -inset-6 animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-btc/30 motion-reduce:animate-none" aria-hidden="true"></div>
-					<Image src={rabbitHole} alt="Surreal painting of an astronaut standing before a vast circular tunnel of Bitcoin symbols, gears and planets" widths={[400, 632]} sizes="(min-width: 1024px) 28rem, 90vw" loading="eager" class="relative h-full w-full rounded-full object-cover ring-1 ring-line-strong" />
-					<video id="hero-video" data-src="/video/down-the-rabbit-hole.mp4" class="absolute inset-0 h-full w-full rounded-full object-cover opacity-0 ring-1 ring-line-strong transition-opacity duration-1000" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+					<button type="button" id="coin" class="coin relative block h-full w-full cursor-pointer rounded-full" aria-pressed="false" aria-label="Flip the coin to play the animation">
+						<span class="coin-inner">
+							<span class="coin-face">
+								<Image src={rabbitHole} alt="Surreal painting of an astronaut standing before a vast circular tunnel of Bitcoin symbols, gears and planets" widths={[400, 632]} sizes="(min-width: 1024px) 28rem, 90vw" loading="eager" class="h-full w-full object-cover" />
+							</span>
+							<span class="coin-face coin-back">
+								<video id="hero-video" data-src="/video/down-the-rabbit-hole.mp4" class="h-full w-full object-cover" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+							</span>
+						</span>
+					</button>
 				</div>
-				<figcaption class="mt-10 text-center font-mono text-xs text-muted">
+				<p class="mt-10 text-center font-mono text-xs text-btc-soft" aria-hidden="true">Hover or tap the coin</p>
+				<figcaption class="mt-2 text-center font-mono text-xs text-muted">
 					Artwork: <a class="link-underline" href="https://superrare.com/0xb932a70a57673d89f4acffbe830e8ed7f75fb9e0/down-the-bitcoin-rabbit-hole-42330">Down the Bitcoin Rabbit Hole</a>
 				</figcaption>
 			</figure>
@@ -115,23 +124,38 @@ const schema = [
 	</section>
 
 	<script>
-		// Load the hero video only after the page has finished loading, and skip it
-		// for visitors who prefer reduced motion or have data saving enabled.
+		// The hero image is a coin: hover (or tap) flips it and plays the video on its back.
+		// The video is only fetched on the first interaction.
+		const coin = document.querySelector<HTMLButtonElement>('#coin');
 		const video = document.querySelector<HTMLVideoElement>('#hero-video');
-		const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-		const allowed = !matchMedia('(prefers-reduced-motion: reduce)').matches && !conn?.saveData;
-		if (video && allowed) {
-			const start = () => {
+		if (coin && video) {
+			let pauseTimer: number | undefined;
+			let loaded = false;
+			const load = () => {
+				if (loaded) return;
+				loaded = true;
+				const img = coin.querySelector<HTMLImageElement>('img');
+				if (img?.currentSrc) video.poster = img.currentSrc;
 				video.src = video.dataset.src!;
-				video.addEventListener('playing', () => video.classList.remove('opacity-0'), { once: true });
-				// Only decode frames while the hero is on screen and the tab is visible.
-				const sync = (visible: boolean) => (visible && !document.hidden ? video.play().catch(() => {}) : video.pause());
-				let inView = true;
-				new IntersectionObserver(([e]) => sync((inView = e.isIntersecting))).observe(video);
-				document.addEventListener('visibilitychange', () => sync(inView));
 			};
-			if (document.readyState === 'complete') start();
-			else window.addEventListener('load', start, { once: true });
+			const flip = (on: boolean) => {
+				coin.classList.toggle('is-flipped', on);
+				coin.setAttribute('aria-pressed', String(on));
+				clearTimeout(pauseTimer);
+				if (on) {
+					load();
+					video.play().catch(() => {});
+				} else {
+					// let the flip back finish before freezing the video
+					pauseTimer = window.setTimeout(() => video.pause(), 1100);
+				}
+			};
+			let pointer = 'mouse';
+			coin.addEventListener('pointerdown', (e) => (pointer = e.pointerType));
+			coin.addEventListener('keydown', () => (pointer = 'key'));
+			coin.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && flip(true));
+			coin.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && flip(false));
+			coin.addEventListener('click', () => pointer !== 'mouse' && flip(!coin.classList.contains('is-flipped')));
 		}
 	</script>
 </BaseLayout>
